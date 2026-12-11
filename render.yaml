@@ -2,29 +2,19 @@ services:
   - type: web
     name: nexus-ai
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install --no-cache-dir -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
     healthCheckPath: /api/health
-    disk:
-      name: nexus-data
-      mountPath: /var/data
-      sizeGB: 10
     envVars:
       - key: NEXUS_ENV
         value: production
       - key: NEXUS_DATA_DIR
-        value: /var/data
+        value: /tmp/nexus-data
       - key: NEXUS_AUTH_DB
-        value: /var/data/nexus_auth.db
-      - key: NEXUS_AUTH_DATABASE_URL
-        sync: false
-      - key: NEXUS_AUTH_PG_SSLMODE
-        value: require
-      - key: NEXUS_AUTH_PG_SCHEMA
-        value: nexus_auth
+        value: /tmp/nexus-data/nexus_auth.db
       - key: NEXUS_DB_PATH
-        value: /var/data/nexus.db
+        value: /tmp/nexus-data/nexus.db
       - key: NEXUS_ALLOW_PAID_MODELS
         value: "false"
       - key: NEXUS_COOKIE_SECURE
