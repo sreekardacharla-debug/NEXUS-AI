@@ -1,0 +1,28 @@
+services:
+  nexus:
+    build: .
+    image: nexus-ai:6.2.0
+    container_name: nexus-ai
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      NEXUS_ENV: production
+      NEXUS_DATA_DIR: /data
+      NEXUS_AUTH_DB: /data/nexus_auth.db
+      NEXUS_AUTH_DATABASE_URL: "${NEXUS_AUTH_DATABASE_URL:-}"
+      NEXUS_AUTH_PG_SSLMODE: "${NEXUS_AUTH_PG_SSLMODE:-require}"
+      NEXUS_AUTH_PG_SCHEMA: "${NEXUS_AUTH_PG_SCHEMA:-nexus_auth}"
+      NEXUS_DB_PATH: /data/nexus.db
+      NEXUS_COOKIE_SECURE: "true"
+      NEXUS_ALLOW_PAID_MODELS: "${NEXUS_ALLOW_PAID_MODELS:-false}"
+      NEXUS_ALLOW_REGISTRATION: "${NEXUS_ALLOW_REGISTRATION:-true}"
+      NEXUS_ENCRYPTION_KEY: "${NEXUS_ENCRYPTION_KEY:?Set NEXUS_ENCRYPTION_KEY in your environment}"
+      NEXUS_SEARXNG_URL: "${NEXUS_SEARXNG_URL:-}"
+      NEXUS_SEARXNG_TOKEN: "${NEXUS_SEARXNG_TOKEN:-}"
+    volumes:
+      - nexus-data:/data
+    init: true
+
+volumes:
+  nexus-data:
